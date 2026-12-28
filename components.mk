@@ -140,10 +140,10 @@ endif
 
 ifneq (,$(filter perf, $(TARGET_COMMON_QTI_COMPONENTS)))
   include $(QCOM_COMMON_PATH)/system/perf/qti-perf.mk
-  ifeq ($(call is-board-platform-in-list,$(6_6_FAMILY) $(6_12_FAMILY)),true)
-    TARGET_PERF_COMPONENT_VARIANT ?= perf
-  else
+  ifeq ($(call is-board-platform-in-list,$(4_4_FAMILY) $(4_9_FAMILY) $(4_14_FAMILY) $(4_19_FAMILY) $(5_4_FAMILY) $(5_10_FAMILY) $(5_15_FAMILY) $(6_1_FAMILY)),true)
     TARGET_PERF_COMPONENT_VARIANT ?= perf-legacy
+  else
+    TARGET_PERF_COMPONENT_VARIANT ?= perf
   endif
   include $(QCOM_COMMON_PATH)/vendor/$(TARGET_PERF_COMPONENT_VARIANT)/qti-$(TARGET_PERF_COMPONENT_VARIANT).mk
 endif
