@@ -7,3 +7,9 @@ prebuilt_etc {
     sub_dir: "init",
     vendor: true,
 }
+
+vintf_fragment {
+    name: "alarm-manifest.xml",
+    src: "alarm-manifest.xml",
+    vendor: true,
+}
