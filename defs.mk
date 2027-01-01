@@ -79,3 +79,9 @@ QCOM_BOARD_PLATFORMS += \
 3_18_FAMILY := \
     msm8937 \
     msm8996
+
+# 5.10 platforms upgraded to 6.6
+ifeq ($(TARGET_KERNEL_VERSION),6.6)
+6_6_FAMILY += $(5_10_FAMILY)
+5_10_FAMILY :=
+endif

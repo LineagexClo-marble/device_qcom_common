@@ -75,7 +75,11 @@ TARGET_KERNEL_VERSION ?= 6.12
 QCOM_HARDWARE_VARIANT := sm8850
 else ifeq ($(call is-board-platform-in-list,$(6_6_FAMILY)),true)
 TARGET_KERNEL_VERSION ?= 6.6
+ifneq ($(filter parrot taro,$(TARGET_BOARD_PLATFORM)),)
+QCOM_HARDWARE_VARIANT := sm8450-6.6
+else
 QCOM_HARDWARE_VARIANT := sm8750
+endif
 else ifeq ($(call is-board-platform-in-list,$(6_1_FAMILY)),true)
 TARGET_KERNEL_VERSION ?= 6.1
 QCOM_HARDWARE_VARIANT := sm8650
@@ -127,7 +131,9 @@ endif
 
 # Enable SMMU proxy on UM platforms that support it
 ifeq (,$(filter 3.18 4.4 4.9 4.14 4.19 5.4 5.10 5.15, $(TARGET_KERNEL_VERSION)))
+ifeq (,$(filter parrot taro,$(TARGET_BOARD_PLATFORM)))
     SOONG_CONFIG_qtidisplay_smmu_proxy := true
+endif
 endif
 
 # Expose UBWCP headers to UM platforms that require it
